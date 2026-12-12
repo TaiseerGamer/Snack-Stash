@@ -3,13 +3,19 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Snack Stash v0.0.0</title>
+  <title>Snack Stash v0.0.1</title>
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <div id="winter" class="winter">
+    <span class="w-title">❄️ Winter Event</span>
+    <span id="wLabel">starts in</span>
+    <span id="wTime" class="w-time">--</span>
+  </div>
+
   <header>
-    <h1>Snack Stash <span class="version">v0.0.0</span></h1>
+    <h1>Snack Stash <span class="version">v0.0.1</span></h1>
     <div class="money" aria-live="polite">$<span id="money">0</span></div>
   </header>
 
@@ -17,7 +23,7 @@
     <section class="panel coin-panel">
       <h2>Tap the coin</h2>
       <button id="coin" aria-label="Tap to earn money">$</button>
-      <p>+$<span id="perClick">1</span> per tap</p>
+      <p>+$<span id="perClick">1</span> per tap · <span id="taps">0</span> taps total</p>
       <button id="upgrade" class="btn"></button>
     </section>
 

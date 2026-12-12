@@ -16,7 +16,7 @@ const BOXES = [
 const DUPLICATE_REFUND = [5, 15, 50, 200];
 const SAVE_KEY = "snackStashSave";
 const $ = (id) => document.getElementById(id);
-const fresh = () => ({ money: 0, level: 1, owned: {} });
+const fresh = () => ({ money: 0, level: 1, owned: {}, taps: 0 });
 
 let state = fresh();
 try {
@@ -32,6 +32,7 @@ function save() {
 function update() {
   $("money").textContent = state.money.toLocaleString("en-US");
   $("perClick").textContent = state.level;
+  $("taps").textContent = state.taps.toLocaleString("en-US");
   $("upgrade").textContent = `Upgrade coin ($${upgradeCost().toLocaleString("en-US")})`;
   $("upgrade").disabled = state.money < upgradeCost();
   document.querySelectorAll("[data-box]").forEach((button) => {
@@ -98,10 +99,38 @@ BOXES.forEach((box, i) => {
   $("boxes").appendChild(div);
 });
 
-$("coin").addEventListener("click", () => {
+$("coin").addEventListener("click", (e) => {
   state.money += state.level;
+  state.taps++;
+  const f = document.createElement("div");
+  f.className = "float";
+  f.textContent = "+$" + state.level;
+  // keyboard clicks have no coordinates, so fall back to the coin's centre
+  const r = $("coin").getBoundingClientRect();
+  f.style.left = (e.clientX || r.left + r.width / 2) - 20 + "px";
+  f.style.top = (e.clientY || r.top + r.height / 2) - 20 + "px";
+  document.body.appendChild(f);
+  setTimeout(() => f.remove(), 800);
   update();
 });
+
+// Winter event: opens 19 Dec 2026, 12:00 PM EST (UTC-5) = 17:00 UTC
+const WINTER_START = Date.UTC(2026, 11, 19, 17, 0, 0);
+function tickWinter() {
+  const ms = WINTER_START - Date.now();
+  if (ms <= 0) {
+    $("winter").classList.add("live");
+    $("wLabel").textContent = "is live!";
+    $("wTime").textContent = "❄️ Winter is here";
+    return;
+  }
+  const s = Math.floor(ms / 1000);
+  const d = Math.floor(s / 86400);
+  const p = (n) => String(n).padStart(2, "0");
+  $("wTime").textContent = `${d}d ${p(Math.floor(s % 86400 / 3600))}h ${p(Math.floor(s % 3600 / 60))}m ${p(s % 60)}s`;
+}
+tickWinter();
+setInterval(tickWinter, 1000);
 
 $("upgrade").addEventListener("click", () => {
   if (state.money < upgradeCost()) return;
