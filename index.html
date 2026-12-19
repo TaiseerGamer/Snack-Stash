@@ -3,19 +3,23 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Snack Stash v0.0.1</title>
+  <title>Snack Stash v0.0.2</title>
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <div id="snow" class="snow" aria-hidden="true" hidden></div>
+
   <div id="winter" class="winter">
     <span class="w-title">❄️ Winter Event</span>
-    <span id="wLabel">starts in</span>
+    <span id="wLabel"></span>
     <span id="wTime" class="w-time">--</span>
+    <p id="wPart2" class="w-line"></p>
+    <p class="w-note">⚠️ Disclaimer: this event is for new features, not for celebrating.</p>
   </div>
 
   <header>
-    <h1>Snack Stash <span class="version">v0.0.1</span></h1>
+    <h1>Snack Stash <span class="version">v0.0.2</span></h1>
     <div class="money" aria-live="polite">$<span id="money">0</span></div>
   </header>
 

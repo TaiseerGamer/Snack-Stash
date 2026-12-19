@@ -29,10 +29,24 @@ main { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; max-width: 1000
 @keyframes pop { from { transform: scale(.3); } 70% { transform: scale(1.08); } to { transform: scale(1); } }
 @media (max-width: 700px) { main { grid-template-columns: 1fr; } }
 
-.winter { max-width: 1000px; margin: 0 auto 14px; padding: 10px 16px; border-radius: 14px; background: linear-gradient(90deg, #2a6fb0, #7fd0ff); color: #fff; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px 14px; font-weight: 600; text-shadow: 0 1px 2px #0005; }
-.winter.live { background: linear-gradient(90deg, #7fd0ff, #fff); color: #12365a; text-shadow: none; }
+.winter { position: relative; z-index: 2; max-width: 1000px; margin: 0 auto 14px; padding: 10px 16px; border-radius: 14px; background: linear-gradient(90deg, #2a6fb0, #7fd0ff); color: #fff; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 6px 14px; font-weight: 600; text-shadow: 0 1px 2px #0005; }
+.winter.live { background: linear-gradient(90deg, #7fd0ff, #eaf7ff); color: #12365a; text-shadow: none; }
+.winter.ended { background: #4a4066; text-shadow: none; }
 .w-time { font-size: 1.3rem; font-variant-numeric: tabular-nums; background: #0003; padding: 2px 10px; border-radius: 10px; }
 .winter.live .w-time { background: #12365a22; }
+.w-line, .w-note { width: 100%; text-align: center; font-size: .95rem; }
+.w-note { font-size: .78rem; font-weight: 400; opacity: .9; }
+.snow { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 1; }
+.snow span { position: absolute; top: -30px; color: #fff; opacity: .7; animation: fall linear infinite; }
+@keyframes fall { to { transform: translateY(110vh) translateX(30px); } }
+@media (prefers-reduced-motion: reduce) { .snow { display: none; } }
+.box.event { border: 2px solid #7fd0ff; background: #7fd0ff1c; }
+.box.event.xmas { border-color: #ff6b6b; background: #ff6b6b1c; }
+.box.off { opacity: .55; }
+.tag { display: inline-block; font-size: .7rem; background: #7fd0ff; color: #12365a; border-radius: 99px; padding: 1px 8px; margin-left: 6px; vertical-align: middle; }
+.xmas .tag { background: #ff6b6b; color: #fff; }
+.status { font-size: .85rem; margin-top: 6px; opacity: .85; }
+.item.ev { box-shadow: 0 0 8px var(--c); }
 .coin-panel { position: relative; overflow: hidden; }
 .float { position: fixed; pointer-events: none; color: #ffd54a; font-weight: 700; font-size: 1.4rem; text-shadow: 0 2px 4px #000a; animation: floatUp .8s ease-out forwards; z-index: 5; }
 @keyframes floatUp { to { transform: translateY(-70px); opacity: 0; } }
