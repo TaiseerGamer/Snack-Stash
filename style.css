@@ -50,3 +50,7 @@ main { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; max-width: 1000
 .coin-panel { position: relative; overflow: hidden; }
 .float { position: fixed; pointer-events: none; color: #ffd54a; font-weight: 700; font-size: 1.4rem; text-shadow: 0 2px 4px #000a; animation: floatUp .8s ease-out forwards; z-index: 5; }
 @keyframes floatUp { to { transform: translateY(-70px); opacity: 0; } }
+
+.stats { font-size: .9rem; margin-top: 12px; opacity: .85; }
+#auto { margin-left: 6px; }
+.float.lucky { color: #ff7ad9; font-size: 1.8rem; }

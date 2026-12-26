@@ -35,7 +35,10 @@ const phase = (now = Date.now()) => now < T.winterStart ? 0 : now < T.xmasStart 
 const DUPLICATE_REFUND = [5, 15, 50, 200];
 const SAVE_KEY = "snackStashSave";
 const $ = (id) => document.getElementById(id);
-const fresh = () => ({ money: 0, level: 1, owned: {}, taps: 0 });
+const fresh = () => ({ money: 0, level: 1, owned: {}, taps: 0, auto: 0, opened: 0 });
+const LUCKY_CHANCE = 0.05; // 5% of taps are lucky and pay x5
+const compact = new Intl.NumberFormat("en-US", { notation: "compact", maximumFractionDigits: 2 });
+const num = (n) => (n >= 10000 ? compact.format(n) : n.toLocaleString("en-US"));
 
 let state = fresh();
 try {
@@ -43,6 +46,7 @@ try {
 } catch (e) { /* no saved game available */ }
 
 const upgradeCost = () => Math.round(50 * Math.pow(1.8, state.level - 1));
+const autoCost = () => Math.round(100 * Math.pow(1.5, state.auto));
 const boxOpen = (box) => !box.pool || (phase() >= box.from && phase() < 3);
 
 function save() {
@@ -50,10 +54,14 @@ function save() {
 }
 
 function update() {
-  $("money").textContent = state.money.toLocaleString("en-US");
+  $("money").textContent = num(state.money);
   $("perClick").textContent = state.level;
   $("taps").textContent = state.taps.toLocaleString("en-US");
-  $("upgrade").textContent = `Upgrade coin ($${upgradeCost().toLocaleString("en-US")})`;
+  $("upgrade").textContent = `Upgrade coin ($${num(upgradeCost())})`;
+  $("auto").textContent = `Auto Tapper Lv.${state.auto} ($${num(autoCost())})`;
+  $("auto").disabled = state.money < autoCost();
+  $("perSec").textContent = num(state.auto);
+  $("opened").textContent = num(state.opened);
   $("upgrade").disabled = state.money < upgradeCost();
   document.querySelectorAll("[data-box]").forEach((button) => {
     const box = BOXES[button.dataset.box];
@@ -102,6 +110,7 @@ function rollRarity(odds) {
 function openBox(box) {
   if (!boxOpen(box) || state.money < box.price) return;
   state.money -= box.price;
+  state.opened++;
 
   const tier = rollRarity(box.odds);
   const rarity = RARITIES[tier];
@@ -134,11 +143,13 @@ BOXES.forEach((box, i) => {
 });
 
 $("coin").addEventListener("click", (e) => {
-  state.money += state.level;
+  const lucky = Math.random() < LUCKY_CHANCE;
+  const gain = state.level * (lucky ? 5 : 1);
+  state.money += gain;
   state.taps++;
   const f = document.createElement("div");
-  f.className = "float";
-  f.textContent = "+$" + state.level;
+  f.className = "float" + (lucky ? " lucky" : "");
+  f.textContent = (lucky ? "🍀 LUCKY +$" : "+$") + num(gain);
   // keyboard clicks have no coordinates, so fall back to the coin's centre
   const r = $("coin").getBoundingClientRect();
   f.style.left = (e.clientX || r.left + r.width / 2) - 20 + "px";
@@ -154,6 +165,18 @@ $("upgrade").addEventListener("click", () => {
   state.level++;
   update();
 });
+
+$("auto").addEventListener("click", () => {
+  if (state.money < autoCost()) return;
+  state.money -= autoCost();
+  state.auto++;
+  update();
+});
+
+// Auto Tapper pays out once per second
+setInterval(() => {
+  if (state.auto > 0) { state.money += state.auto; update(); }
+}, 1000);
 
 $("close").addEventListener("click", () => { $("modal").hidden = true; });
 

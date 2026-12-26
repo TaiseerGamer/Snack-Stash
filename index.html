@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Snack Stash v0.0.2</title>
+  <title>Snack Stash v0.0.3</title>
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
@@ -19,7 +19,7 @@
   </div>
 
   <header>
-    <h1>Snack Stash <span class="version">v0.0.2</span></h1>
+    <h1>Snack Stash <span class="version">v0.0.3</span></h1>
     <div class="money" aria-live="polite">$<span id="money">0</span></div>
   </header>
 
@@ -29,6 +29,8 @@
       <button id="coin" aria-label="Tap to earn money">$</button>
       <p>+$<span id="perClick">1</span> per tap · <span id="taps">0</span> taps total</p>
       <button id="upgrade" class="btn"></button>
+      <button id="auto" class="btn"></button>
+      <p class="stats">🤖 <span id="perSec">0</span>/sec · 📦 <span id="opened">0</span> boxes opened</p>
     </section>
 
     <section class="panel">
